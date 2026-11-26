@@ -2,6 +2,10 @@ import java.util.Random;
 
 public class ArrayGenerator {
     private static final Random rand = new Random();
+
+    public static void setSeed(long seed) {
+        rand.setSeed(seed);
+    }
     public static Integer[] generateRandom(int N) {
         Integer[] a = new Integer[N];
         for (int i = 0; i < N; i++) {
@@ -55,6 +59,7 @@ public class ArrayGenerator {
     }
     public static Integer[] generateShifted(int N) {
         Integer[] a = new Integer[N];
+        if (N == 0) return a;
         a[0] = N;
         for (int i = 1; i < N; i++) {
             a[i] = i;
@@ -73,7 +78,7 @@ public class ArrayGenerator {
         }
         return a;
     }
-    private static Integer[] generateSorted(int N) {
+    public static Integer[] generateSorted(int N) {
         Integer[] a = new Integer[N];
         for (int i = 0; i < N; i++) {
             a[i] = i;
